@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+      .element {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5em;
+        border-radius: 10px;
+      }
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        font-size: 1.2em;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007bff;
+        color: white;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+    </style>
+    <title>Random 8 numbers</title>
+  </head>
+  <body>
+    <div id="1" class="element"></div>
+    <div id="2" class="element"></div>
+    <div id="3" class="element"></div>
+    <div id="4" class="element"></div>
+    <div id="5" class="element"></div>
+    <div id="6" class="element"></div>
+    <div id="7" class="element"></div>
+    <div id="8" class="element"></div>
+    <button onclick="generateNumbers()">Generate Numbers</button>
+    <!-- Random 6 numbers less than 0.2 and greater than 0 -->
+    <script>
+      const div1 = document.getElementById("1");
+      const div2 = document.getElementById("2");
+      const div3 = document.getElementById("3");
+      const div4 = document.getElementById("4");
+      const div5 = document.getElementById("5");
+      const div6 = document.getElementById("6");
+      const div7 = document.getElementById("7");
+      const div8 = document.getElementById("8");
+
+      function generateNumbers() {
+        const numbers = [];
+        while (numbers.length < 8) {
+          const randomNum = Math.random() * 0.2;
+          if (randomNum > 0) {
+            numbers.push(randomNum);
+          }
+        }
+        console.log(numbers[0]);
+        div1.textContent = Math.round(numbers[0] * 1000) / 1000;
+        div2.textContent = Math.round(numbers[1] * 1000) / 1000;
+        div3.textContent = Math.round(numbers[2] * 1000) / 1000;
+        div4.textContent = Math.round(numbers[3] * 1000) / 1000;
+        div5.textContent = Math.round(numbers[4] * 1000) / 1000;
+        div6.textContent = Math.round(numbers[5] * 1000) / 1000;
+        div7.textContent = Math.round(numbers[6] * 1000) / 1000;
+        div8.textContent = Math.round(numbers[7] * 1000) / 1000;
+      }
+    </script>
+  </body>
+</html>
